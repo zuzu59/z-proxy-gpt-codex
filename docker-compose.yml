@@ -27,6 +27,7 @@ services:
       LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY: "true"
       DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD}@litellm-db:5432/litellm
       CODEX_CLIENT_VERSION: "0.166.0"
+      CHATGPT_TOKEN_DIR: /app/litellm-auth
     entrypoint: ["python", "/app/start_litellm.py"]
     command:
       - "--port"
@@ -42,7 +43,7 @@ services:
     volumes:
       - ./litellm-config.yaml:/app/litellm-config.yaml
       - ./start_litellm.py:/app/start_litellm.py:ro
-      - ./litellm-auth:/root/.config/litellm/chatgpt
+      - ./litellm-auth:/app/litellm-auth
       - ./tls:/app/tls:ro
 
   cert-download:

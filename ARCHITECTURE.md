@@ -57,9 +57,12 @@ appelle son authentificateur ChatGPT. Le navigateur reçoit le parcours de
 connexion par code d’appareil. Les jetons obtenus sont écrits sur l’hôte
 sous `litellm-auth/`.
 
-Le service LiteLLM monte ce dossier dans le conteneur à
-`/root/.config/litellm/chatgpt`. Les clients Pi ne reçoivent jamais ces jetons
-amont ; ils utilisent uniquement la clé d’accès LiteLLM.
+Le service LiteLLM monte ce dossier dans le conteneur à `/app/litellm-auth`
+et définit `CHATGPT_TOKEN_DIR` sur ce chemin. L’image officielle tourne en
+`nonroot` avec `HOME=/app` : le chemin précédent sous `/root` était inaccessible
+au processus. Le script d’authentification utilise le même chemin et un
+`umask 077` pour protéger `auth.json`. Les clients Pi ne reçoivent jamais ces
+jetons amont ; ils utilisent uniquement la clé d’accès LiteLLM.
 
 ### Génération du catalogue et démarrage LiteLLM
 
